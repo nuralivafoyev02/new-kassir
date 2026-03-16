@@ -1,0 +1,220 @@
+You are a senior full-stack developer and Telegram bot architect.
+
+Your task is to design and build a production-ready Telegram bot with a Telegram Mini App for personal finance tracking.
+
+The project must be well structured, scalable, and easy to maintain.
+
+Preferred stack:
+- Backend: Node.js (Express or Fastify)
+- Telegram Bot: node-telegram-bot-api or Telegraf
+- Database: SQLite (for MVP) but architecture must support easy migration to PostgreSQL
+- Frontend (Mini App): HTML, CSS, JavaScript (or Vue.js if necessary)
+- Telegram WebApp SDK
+- Local storage caching where useful
+
+The project must include a complete folder structure and full code for all files.
+
+--------------------------------
+MAIN BOT FEATURES
+--------------------------------
+
+1. USER REGISTRATION
+When a user presses /start:
+
+- Ask user to share their phone number using Telegram contact request button
+- Save user phone number and Telegram ID in database
+- Next time the user presses /start, do NOT ask for the phone number again
+- Recognize returning users
+
+--------------------------------
+MAIN MENU BUTTONS
+--------------------------------
+
+The bot must have these buttons:
+
+1. "How to use the bot?"
+2. "💎 Premium"
+3. "Daily Expense"
+4. "Monthly Expense"
+5. "Delete Last Entry"
+
+--------------------------------
+EXPENSE / INCOME SYSTEM
+--------------------------------
+
+Users must be able to send transactions in simple text format.
+
+Example:
+coffee 20000
+salary 3000000
+taxi 15000
+
+The bot should detect whether it is income or expense using keywords.
+
+Example keywords:
+
+Expense keywords:
+food
+coffee
+taxi
+shopping
+rent
+internet
+etc
+
+Income keywords:
+salary
+bonus
+income
+gift
+etc
+
+Each transaction must store:
+
+- user_id
+- amount
+- category
+- type (income / expense)
+- date
+- optional description
+
+--------------------------------
+PHOTO RECEIPT SYSTEM
+--------------------------------
+
+If a user sends a photo (receipt/check):
+
+Bot must reply:
+"Please send description, price and category"
+
+Example expected response:
+Lunch 35000 food
+
+The bot must save:
+- image
+- amount
+- category
+- description
+- user_id
+- date
+
+--------------------------------
+MINI APP FEATURES
+--------------------------------
+
+The Telegram Mini App must include:
+
+1. Dashboard
+2. History page
+3. Add transaction page
+
+Dashboard must show:
+
+- Total income
+- Total expense
+- Balance
+- Most used expense categories
+- Charts (monthly statistics)
+
+History page:
+
+- List transactions
+- Filter by month
+- Show income vs expenses
+
+Add transaction page:
+
+- User can manually add income or expense
+- Category selection
+- Amount input
+- Description
+
+--------------------------------
+PREMIUM SYSTEM
+--------------------------------
+
+Free users:
+- Cannot access Dashboard
+- When opening dashboard show:
+"Please purchase Premium to access Dashboard"
+
+Premium users get:
+
+- Dashboard access
+- Advanced analytics
+- Category charts
+- Full history tools
+
+--------------------------------
+PREMIUM PURCHASE FLOW
+--------------------------------
+
+When user clicks 💎 Premium:
+
+Bot asks which tariff:
+
+1 Month
+3 Months
+1 Year
+Custom (1-29 days)
+
+Custom plan must calculate price automatically using daily rate.
+
+Prices must be configurable by ADMIN.
+
+--------------------------------
+ADMIN FEATURES
+--------------------------------
+
+Admin must be able to:
+
+- Change premium prices
+- Approve premium payments
+- View users
+- Confirm payment receipts
+- Extend premium manually
+- Manage categories
+
+--------------------------------
+DATA STORAGE
+--------------------------------
+
+Tables required:
+
+users
+transactions
+receipts
+premium_subscriptions
+settings
+
+--------------------------------
+MINI APP DESIGN REQUIREMENTS
+--------------------------------
+
+The UI must:
+
+- Look modern
+- Not childish
+- Not too minimal
+- Smooth animations
+- Micro-interactions
+- Light click vibration feedback
+- Mobile-first design
+- Clean dashboard charts
+
+--------------------------------
+PROJECT STRUCTURE
+--------------------------------
+
+The AI must generate:
+
+- Complete project folder structure
+- All backend files
+- Bot handlers
+- Database models
+- Mini app frontend
+- API routes
+- README
+- Setup instructions
+
+The code must be clean, commented and production-ready.
