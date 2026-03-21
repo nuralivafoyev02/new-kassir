@@ -1,22 +1,16 @@
 {
-  "name": "workspace",
-  "version": "0.0.0",
-  "private": true,
-  "license": "MIT",
-  "type": "commonjs",
-
+  "name": "kassa-bot",
+  "version": "1.0.0",
+  "description": "Telegram Mini App — shaxsiy moliya hisoblagich",
+  "main": "server.js",
   "scripts": {
-    "build": "tsc"
+    "start": "node server.js",
+    "dev":   "node server.js"
   },
-
   "dependencies": {
-    "drizzle-orm": "^1.0.0-beta.17-67b1795",
-    "express": "^5.2.1"
-  },
-
-  "devDependencies": {
-    "drizzle-kit": "^1.0.0-beta.17-67b1795",
-    "prettier": "^3.8.1",
-    "typescript": "~5.9.2"
+    "@supabase/supabase-js": "^2.84.0",
+    "axios":                 "^1.13.2",
+    "node-telegram-bot-api": "^0.61.0",
+    "openai":                "^6.9.1"
   }
 }
